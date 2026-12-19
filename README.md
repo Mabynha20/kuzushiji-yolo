@@ -71,7 +71,7 @@ gera o `data.yaml` com o nome de cada classe.
 ## Como rodar
 
 ```bash
-git clone https://github.com/Mabynha20/Algoritimo-para-identifica-o-de-tradu-o-das-escritas-do-Jap-o-Antigo..git kuzushiji-yolo
+git clone https://github.com/Mabynha20/kuzushiji-yolo.git
 cd kuzushiji-yolo
 pip install -r requirements.txt
 ```
