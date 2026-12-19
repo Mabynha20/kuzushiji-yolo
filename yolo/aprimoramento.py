@@ -4,7 +4,7 @@ Script Completo - Pronto para Usar
 Matheus - Projeto Integrador 2026
 
 Uso:
-  python script.py --input "seu/caminho/kaggle" --output "seu/caminho/saida"
+  python yolo/aprimoramento.py --input "caminho/do/kaggle" --output yolo/Aprimoramento
 """
 
 import pandas as pd
@@ -365,8 +365,6 @@ class KaggleToYOLOConverter:
 # Convertido do Kaggle dataset
 # Data: 2026
 
-path: {self.output_dir.absolute()}
-
 train: images/train
 val: images/val
 test: images/test
@@ -408,14 +406,17 @@ test_images: {test_count}
 
 
 def main():
-    # Caminhos fixos
-    input_dir = r'C:\Users\kauan\Downloads\kuzushiji-recognition (1)'
-    output_dir = r'C:\Faculdade\Projeto integrador'
+    parser = argparse.ArgumentParser(description="Converte o dataset Kuzushiji do Kaggle para o formato YOLO")
+    parser.add_argument("--input", required=True,
+                        help="Pasta do Kaggle (com train.csv, unicode_translation.csv e train_images/)")
+    parser.add_argument("--output", default="yolo/Aprimoramento",
+                        help="Pasta de saída do dataset YOLO")
+    args = parser.parse_args()
 
     # Criar conversor
     converter = KaggleToYOLOConverter(
-        input_dir=input_dir,
-        output_dir=output_dir,
+        input_dir=args.input,
+        output_dir=args.output,
         train_ratio=0.7,
         val_ratio=0.15,
         test_ratio=0.15

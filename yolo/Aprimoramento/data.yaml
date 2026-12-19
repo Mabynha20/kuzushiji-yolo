@@ -2,11 +2,10 @@
 # Convertido do Kaggle dataset
 # Data: 2026
 
-path: C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Aprimoramento
-
-train: C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Aprimoramento/images/train
-val: C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Aprimoramento/images/val
-test: C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Aprimoramento/images/test
+# Caminhos relativos a esta pasta (gerada pelo aprimoramento.py)
+train: images/train
+val: images/val
+test: images/test
 
 # Número de classes
 nc: 4781

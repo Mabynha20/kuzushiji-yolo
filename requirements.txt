@@ -1,0 +1,6 @@
+ultralytics>=8.1
+pandas
+numpy
+pillow
+scikit-learn
+tqdm

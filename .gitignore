@@ -1,0 +1,23 @@
+# Datasets (baixar do Kaggle, ver README)
+yolo/Aprimoramento/images/
+yolo/Aprimoramento/labels/
+*.cache
+
+# Saídas
+resultados/
+runs/
+
+# Ambiente Python
+venv/
+.venv/
+bin/
+lib/
+lib64/
+include/
+pyvenv.cfg
+__pycache__/
+*.pyc
+
+# Arquivos do Windows
+*:Zone.Identifier
+Thumbs.db

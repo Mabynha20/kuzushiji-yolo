@@ -1,17 +1,28 @@
+"""
+Roda o modelo treinado em uma ou mais imagens e salva o resultado com as caixas desenhadas.
+
+Uso:
+  python yolo/Teste_resultado.py --imagens pagina1.jpg pagina2.jpg
+"""
+
+import argparse
+from pathlib import Path
+
 from ultralytics import YOLO
 
-# Load a model
-model = YOLO(r"C:\Faculdade\Conteudos\Projeto integrador\Teste_YOLO\Treinamento\weights\best.pt")  # pretrained YOLO26n model
+parser = argparse.ArgumentParser(description="Inferência do YOLO em páginas Kuzushiji")
+parser.add_argument("--pesos", default="yolo/Treinamento/weights/best.pt", help="Arquivo .pt do modelo")
+parser.add_argument("--imagens", nargs="+", required=True, help="Uma ou mais imagens")
+parser.add_argument("--conf", type=float, default=0.25, help="Confiança mínima")
+parser.add_argument("--saida", default="resultados", help="Pasta onde as imagens serão salvas")
+args = parser.parse_args()
 
-# Run batched inference on a list of images
-results = model(["C:\Faculdade\Conteudos\Projeto integrador\Análise_Texto\kusushiji.jpg"])  # return a list of Results objects
+model = YOLO(args.pesos)
+Path(args.saida).mkdir(exist_ok=True)
 
-# Process results list
-for result in results:
-    # boxes = result.boxes  # Boxes object for bounding box outputs
-    masks = result.masks  # Masks object for segmentation masks outputs
-    # keypoints = result.keypoints  # Keypoints object for pose outputs
-    # probs = result.probs  # Probs object for classification outputs
-    # obb = result.obb  # Oriented boxes object for OBB outputs
-    result.show()  # display to screen
-    result.save(filename="result.jpg")  # save to disk
+results = model(args.imagens, conf=args.conf)
+
+for imagem, result in zip(args.imagens, results):
+    caixas = result.boxes
+    print(f"{imagem}: {len(caixas)} caracteres e selos detectados")
+    result.save(filename=str(Path(args.saida) / f"resultado_{Path(imagem).stem}.jpg"))

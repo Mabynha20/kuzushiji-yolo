@@ -1,8 +1,7 @@
-# patch: /path/to/data
-path: 'C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Kuzushiji Character and Seal Detection'
-train: 'C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Kuzushiji Character and Seal Detection/images/train'
-val: 'C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Kuzushiji Character and Seal Detection/images/valid'
-test: 'C:/Faculdade/Conteudos/Projeto integrador/Teste_YOLO/Kuzushiji Character and Seal Detection/images/test'
+# Caminhos relativos a esta pasta
+train: images/train
+val: images/valid
+test: images/test
 
 nc: 2
 names:
